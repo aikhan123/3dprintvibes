@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Checkout — 3D Print Vibes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --pink: #f5a9c8; --purple: #b9a5e8; --blue: #8fbcf0; --yellow: #ffe08a;
+    --green: #8fdcc6; --orange: #ffc49b; --ink: #5b5378; --cream: #fdf7fb;
+    --card: #ffffff; --shadow: 0 10px 30px rgba(120, 105, 160, 0.14); --radius: 22px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Poppins", system-ui, sans-serif; color: var(--ink); background: var(--cream); line-height: 1.6; }
+  h1, h2, h3 { font-family: "Fredoka", "Poppins", sans-serif; font-weight: 600; letter-spacing: -0.3px; }
+  a { text-decoration: none; color: inherit; }
+  .wrap { width: min(1000px, 92%); margin: 0 auto; }
+
+  header { background: rgba(253,247,251,.9); backdrop-filter: blur(10px); border-bottom: 3px solid #ffe3ef; position: sticky; top: 0; z-index: 20; }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; }
+  .logo { height: 74px; width: auto; display: block; }
+  .back { font-weight: 700; color: var(--purple); }
+  .back:hover { color: var(--pink); }
+
+  .page-title { text-align: center; padding: 40px 0 6px; }
+  .page-title h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+  .page-title p { color: #8a83ab; }
+
+  .checkout-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 30px 0 60px; align-items: start; }
+
+  .panel { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px; }
+  .panel h2 { font-size: 1.35rem; margin-bottom: 16px; }
+
+  /* Order summary */
+  .summary-item { display: flex; gap: 16px; align-items: center; }
+  .summary-item img { width: 120px; height: 120px; object-fit: cover; border-radius: 16px; background: #f6f2fb; flex-shrink: 0; }
+  .summary-item .info h3 { font-size: 1.15rem; }
+  .summary-item .info .unit { color: #8a83ab; font-size: .95rem; }
+
+  .qty-row { display: flex; align-items: center; justify-content: space-between; margin: 20px 0 8px; }
+  .qty { display: inline-flex; align-items: center; gap: 0; border: 2px solid #eee; border-radius: 12px; overflow: hidden; }
+  .qty button { width: 40px; height: 40px; border: none; background: #f6f2fb; font-size: 1.3rem; cursor: pointer; color: var(--ink); }
+  .qty button:hover { background: var(--purple); color: #fff; }
+  .qty input { width: 50px; height: 40px; text-align: center; border: none; font: inherit; font-size: 1.05rem; }
+
+  .change-item { margin-top: 8px; }
+  .change-item label { font-weight: 700; display: block; margin-bottom: 6px; font-size: .95rem; }
+  select, input, textarea { width: 100%; padding: 12px 14px; border: 2px solid #eee; border-radius: 14px; font: inherit; font-size: 1rem; }
+  select:focus, input:focus, textarea:focus { outline: none; border-color: var(--purple); }
+
+  .totals { margin-top: 22px; border-top: 2px dashed #eee; padding-top: 16px; }
+  .totals .line { display: flex; justify-content: space-between; margin: 6px 0; color: #6b6390; }
+  .totals .grand { display: flex; justify-content: space-between; font-family: "Fredoka", sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--ink); margin-top: 8px; }
+
+  /* Form */
+  form label { font-weight: 700; display: block; margin: 14px 0 6px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .btn { display: block; width: 100%; text-align: center; cursor: pointer; border: none; margin-top: 24px;
+    padding: 16px; border-radius: 999px; font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.2rem;
+    color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.15);
+    background: linear-gradient(90deg, var(--pink), var(--purple), var(--blue), var(--green), var(--yellow), var(--pink));
+    background-size: 300% 100%; animation: rainbow 6s linear infinite; box-shadow: var(--shadow); transition: transform .12s ease; }
+  .btn:hover { transform: translateY(-2px) scale(1.02); }
+  @keyframes rainbow { to { background-position: 300% 50%; } }
+  .fine { text-align: center; color: #8a83ab; font-size: .85rem; margin-top: 14px; }
+
+  footer { background: var(--ink); color: #fff; padding: 26px 0; text-align: center; }
+  footer a:hover { color: var(--yellow); }
+
+  @media (max-width: 780px) {
+    .checkout-grid { grid-template-columns: 1fr; }
+    .logo { height: 58px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="index.html"><img src="logo.png" alt="3D Print Vibes" class="logo" /></a>
+    <a href="index.html#toys" class="back">← Back to shop</a>
+  </div>
+</header>
+
+<div class="page-title">
+  <h1>Checkout</h1>
+  <p>Almost there — just a few details and your print is on its way!</p>
+</div>
+
+<div class="wrap checkout-grid">
+
+  <!-- ORDER SUMMARY -->
+  <section class="panel">
+    <h2>Your Order</h2>
+    <div class="summary-item">
+      <img id="sumImg" src="" alt="" />
+      <div class="info">
+        <h3 id="sumName">—</h3>
+        <div class="unit" id="sumUnit"></div>
+      </div>
+    </div>
+
+    <div class="qty-row">
+      <span style="font-weight:700;">Quantity</span>
+      <div class="qty">
+        <button type="button" id="minus" aria-label="Decrease">−</button>
+        <input type="number" id="qty" value="1" min="1" max="99" />
+        <button type="button" id="plus" aria-label="Increase">+</button>
+      </div>
+    </div>
+
+    <div class="change-item">
+      <label for="pick">Change item</label>
+      <select id="pick"></select>
+    </div>
+
+    <div class="totals">
+      <div class="line"><span>Subtotal</span><span id="subtotal">$0</span></div>
+      <div class="line"><span>Shipping</span><span>$5.00</span></div>
+      <div class="grand"><span>Total</span><span id="grand">$0</span></div>
+    </div>
+  </section>
+
+  <!-- SHIPPING / CONTACT -->
+  <section class="panel">
+    <h2>Shipping Details</h2>
+    <form id="checkoutForm">
+      <div class="row2">
+        <div><label for="fname">First name</label><input id="fname" required /></div>
+        <div><label for="lname">Last name</label><input id="lname" required /></div>
+      </div>
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="you@example.com" required />
+
+      <label for="address">Address</label>
+      <input id="address" placeholder="123 Maple Street" required />
+
+      <div class="row2">
+        <div><label for="city">City</label><input id="city" required /></div>
+        <div><label for="zip">ZIP / Postal</label><input id="zip" required /></div>
+      </div>
+
+      <label for="color">Preferred colors</label>
+      <input id="color" placeholder="e.g. pink & purple" />
+
+      <label for="notes">Order notes</label>
+      <textarea id="notes" rows="2" placeholder="Name to print, gift message, etc."></textarea>
+
+      <button type="submit" class="btn">Place Order 🎉</button>
+      <p class="fine">This emails your order to the shop. Card payments can be added later.</p>
+    </form>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> 3D Print Vibes · <a href="index.html">Home</a></div>
+</footer>
+
+<script>
+  // Same catalog as the shop
+  var products = [
+    { img: "snake.webp",          name: "Rainbow Scale Snake",   price: 22 },
+    { img: "snow-leopard.webp",   name: "Snow Leopard & Cubs",   price: 28 },
+    { img: "spotted-cat.webp",    name: "Spotted Kitty",         price: 18 },
+    { img: "axolotl.webp",        name: "Baby Axolotl",          price: 16 },
+    { img: "otter.webp",          name: "Little River Otter",    price: 15 },
+    { img: "raccoons.webp",       name: "Trash Panda Crew",      price: 14 },
+    { img: "owl.webp",            name: "Barn Owl",              price: 24 },
+    { img: "hummingbirds.webp",   name: "Hummingbird Flock",     price: 17 },
+    { img: "dragon-eggs.webp",    name: "Dragon Hatchling Egg",  price: 20 },
+    { img: "dumplings.webp",      name: "Squishy Dumplings",     price: 12 },
+    { img: "animal-habitats.webp",name: "Mini Animal Habitats",  price: 26 },
+    { img: "octopus.jpg",         name: "Octopus & Rex Duo",     price: 19 }
+  ];
+  var SHOP_EMAIL = "hello@3dprintvibes.com";
+  var SHIPPING = 5;
+
+  var pick = document.getElementById("pick");
+  products.forEach(function (p, i) {
+    var o = document.createElement("option");
+    o.value = i; o.textContent = p.name + " — $" + p.price;
+    pick.appendChild(o);
+  });
+
+  // Preselect from ?toy=Name in the URL (from the shop's Order buttons)
+  var params = new URLSearchParams(location.search);
+  var wanted = params.get("toy");
+  if (wanted) {
+    var idx = products.findIndex(function (p) { return p.name === wanted; });
+    if (idx >= 0) pick.value = idx;
+  }
+
+  var qtyInput = document.getElementById("qty");
+  function money(n){ return "$" + n.toFixed(2); }
+  function current(){ return products[parseInt(pick.value, 10) || 0]; }
+
+  function render() {
+    var p = current();
+    var qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+    qtyInput.value = qty;
+    document.getElementById("sumImg").src = p.img;
+    document.getElementById("sumImg").alt = p.name;
+    document.getElementById("sumName").textContent = p.name;
+    document.getElementById("sumUnit").textContent = money(p.price) + " each";
+    var sub = p.price * qty;
+    document.getElementById("subtotal").textContent = money(sub);
+    document.getElementById("grand").textContent = money(sub + SHIPPING);
+  }
+
+  pick.addEventListener("change", render);
+  qtyInput.addEventListener("input", render);
+  document.getElementById("plus").addEventListener("click", function(){ qtyInput.value = (parseInt(qtyInput.value,10)||1)+1; render(); });
+  document.getElementById("minus").addEventListener("click", function(){ qtyInput.value = Math.max(1,(parseInt(qtyInput.value,10)||1)-1); render(); });
+
+  document.getElementById("checkoutForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var p = current();
+    var qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+    var total = p.price * qty + SHIPPING;
+    var g = function(id){ return document.getElementById(id).value; };
+    var subject = "New order: " + qty + "x " + p.name;
+    var body =
+      "ORDER\n" +
+      p.name + " x" + qty + " = " + money(p.price*qty) + "\n" +
+      "Shipping = " + money(SHIPPING) + "\n" +
+      "TOTAL = " + money(total) + "\n\n" +
+      "SHIP TO\n" +
+      g("fname") + " " + g("lname") + "\n" +
+      g("email") + "\n" +
+      g("address") + "\n" +
+      g("city") + ", " + g("zip") + "\n\n" +
+      "Preferred colors: " + g("color") + "\n" +
+      "Notes: " + g("notes");
+    window.location.href = "mailto:" + SHOP_EMAIL +
+      "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+  render();
+</script>
+</body>
+</html>
